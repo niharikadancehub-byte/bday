@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:"Comic Sans MS", cursive;
+    background: linear-gradient(135deg,#ffe6f0,#e6f7ff,#fff0f5);
+    overflow-x:hidden;
+    text-align:center;
+    cursor:none;
+}
+
+/* 💖 INTRO SCREEN */
+#intro{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#ffe6f0,#e6f7ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+}
+
+.box{
+    color:#ff2e7a;
+    font-size:18px;
+    padding:20px;
+    white-space:pre-line;
+}
+
+#typing::after{
+    content:"|";
+    animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0;}
+}
+
+/* 💖 HEART CURSOR */
+.heart-cursor{
+    position:fixed;
+    font-size:18px;
+    pointer-events:none;
+    animation:fade 1s linear forwards;
+    z-index:9999;
+}
+
+@keyframes fade{
+    0%{transform:translateY(0) scale(1);opacity:1;}
+    100%{transform:translateY(-20px) scale(1.5);opacity:0;}
+}
+
+/* 📱 MAIN */
+.lock{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:#ff2e7a;
+}
+
+.card{
+    background:white;
+    width:85%;
+    max-width:400px;
+    padding:20px;
+    border-radius:25px;
+    box-shadow:0 0 20px rgba(255,105,180,0.3);
+    margin:20px auto;
+}
+
+.cake{font-size:70px;}
+
+/* 🎡 WHEEL */
+#wheelContainer{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    border:10px solid pink;
+    margin:20px auto;
+    position:relative;
+}
+
+#wheel{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background: conic-gradient(
+        #ff99cc 0deg 60deg,
+        #ffccff 60deg 120deg,
+        #ffd6e0 120deg 180deg,
+        #ffb3d9 180deg 240deg,
+        #ffcce6 240deg 300deg,
+        #ffe6f2 300deg 360deg
+    );
+    transition: transform 4s cubic-bezier(0.1, 0.9, 0.1, 1);
+}
+
+.pointer{
+    position:absolute;
+    top:-10px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:30px;
+}
+
+/* BUTTON */
+button{
+    background:#ff66a3;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:20px;
+    font-size:15px;
+    margin-top:10px;
+}
+
+/* 🎉 POPUP */
+#popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(255,192,203,0.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-size:28px;
+    color:#d1006b;
+    font-weight:bold;
+}
+
+/* 💖 FLOAT HEARTS */
+.float-heart{
+    position:fixed;
+    font-size:18px;
+    animation:up 2s linear forwards;
+}
+
+@keyframes up{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-200px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💖 INTRO -->
+<div id="intro">
+  <div class="box">
+    💖 Connecting to your love...
+
+    <p id="typing"></p>
+  </div>
+</div>
+
+<!-- 📱 MAIN -->
+<div class="lock">
+    <div class="cake">🎂💖🎂</div>
+    <h2>Happy Birthday My Love 💕</h2>
+
+    <p style="font-size:14px;color:#d63384;padding:0 20px;">
+        Even if we are far away… my heart stays with you always 💌✨
+    </p>
+
+    <p>I love you from momooo 🧸💖</p>
+</div>
+
+<!-- 🎡 WHEEL -->
+<div class="card">
+    <h3>💖 Love Wheel</h3>
+
+    <div id="wheelContainer">
+        <div class="pointer">⬇️</div>
+        <div id="wheel"></div>
+    </div>
+
+    <button onclick="spin()">Spin 🎡</button>
+    <p id="reason"></p>
+</div>
+
+<!-- 💌 MESSAGE -->
+<div class="card">
+    <h3>💌 Final Message</h3>
+    <p>
+        Sabhya 💖<br><br>
+        Distance means nothing when hearts are connected 🌙💞<br>
+        I may not hug you… but I always feel you 🧸✨<br><br>
+
+        I love you endlessly 💖
+    </p>
+
+    <button onclick="surprise()">Press for Surprise 🎁</button>
+</div>
+
+<!-- 🎉 POPUP -->
+<div id="popup">
+    🎉 HAPPY BIRTHDAY 🎉<br>
+    MY LOVE SABHYA 💖
+</div>
+
+<script>
+
+/* 💖 TYPING INTRO */
+let text = "Opening love message...\nLoading emotions...\nPreparing surprise...\nReady for Sabhya 💖";
+let i=0;
+
+function type(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type,50);
+    }
+}
+type();
+
+setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+},5000);
+
+/* 🎡 WHEEL */
+let angle=0;
+
+let reasons=[
+"your smile 💖","your voice 🎶","your care 🧸",
+"your eyes ✨","your love 💞","you are mine 💕"
+];
+
+function spin(){
+    let wheel=document.getElementById("wheel");
+    angle += Math.floor(2000 + Math.random()*2000);
+    wheel.style.transform=`rotate(${angle}deg)`;
+
+    document.getElementById("reason").innerHTML=
+    "💖 I love you because: " + reasons[Math.floor(Math.random()*reasons.length)];
+
+    hearts();
+}
+
+/* 🎁 SURPRISE */
+function surprise(){
+    document.getElementById("popup").style.display="flex";
+    hearts();
+
+    setTimeout(()=>{
+        document.getElementById("popup").style.display="none";
+    },3500);
+}
+
+/* 💖 HEARTS */
+function hearts(){
+    for(let i=0;i<25;i++){
+        let h=document.createElement("div");
+        h.className="float-heart";
+        h.innerHTML="💖";
+        h.style.left=Math.random()*100+"vw";
+        h.style.top="80%";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),2000);
+    }
+}
+
+/* 💖 HEART CURSOR */
+document.addEventListener("mousemove",function(e){
+    let heart=document.createElement("div");
+    heart.className="heart-cursor";
+    heart.innerHTML="💖";
+    heart.style.left=e.clientX+"px";
+    heart.style.top=e.clientY+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),800);
+});
+
+</script>
+
+</body>
+</html>
